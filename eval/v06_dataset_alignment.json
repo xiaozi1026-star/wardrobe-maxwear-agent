@@ -1,0 +1,117 @@
+{
+  "sources": {
+    "splits_and_metadata": "Stylique/Polyvore (HF mirror of Vasileva et al. ECCV 2018 Polyvore Outfits Disjoint, license: MIT in HF card / academic research use)",
+    "visual_features": "lzcn/outfit-datasets (HF pre-extracted ResNet-34 LMDB features for Polyvore Outfits)"
+  },
+  "metadataTotalItems": 251008,
+  "semanticCategoryCounts": {
+    "shoes": 44850,
+    "jewellery": 41414,
+    "bags": 40717,
+    "tops": 32998,
+    "bottoms": 27670,
+    "all-body": 18478,
+    "outerwear": 17065,
+    "sunglasses": 9874,
+    "accessories": 6973,
+    "hats": 6071,
+    "scarves": 4898
+  },
+  "lmdb": {
+    "available": true,
+    "sampleKey": "100004189",
+    "featureDim": 512,
+    "dtype": "float32"
+  },
+  "splits": {
+    "train": {
+      "outfits": 16995,
+      "uniqueItems": 71967,
+      "metadataCoverage": 71967,
+      "metadataCoverageRate": 1.0,
+      "titleOrUrlNameCoverage": 71967,
+      "titleOrUrlNameCoverageRate": 1.0,
+      "descriptionCoverage": 20880,
+      "categoryIdCoverage": 71967,
+      "lmdbVisualCoverage": 71967,
+      "lmdbVisualCoverageRate": 1.0,
+      "lmdbKeySuffix": "",
+      "fitbTotal": 16995,
+      "fitbUniqueGold": 16995,
+      "fitbResolvedAllFeatures": 16995,
+      "fitbExcludedMissingId": 0,
+      "fitbExcludedMissingMeta": 0,
+      "fitbExcludedMissingVisual": 0,
+      "fitbApparelTargetCount": 4825,
+      "fitbApparelTargetWithApparelCtxCount": 4114,
+      "fitbApparelAll4CandsApparelCount": 4823,
+      "rawGoldPositionCounts": {
+        "0": 4263,
+        "1": 4225,
+        "2": 4272,
+        "3": 4235
+      }
+    },
+    "valid": {
+      "outfits": 3000,
+      "uniqueItems": 14657,
+      "metadataCoverage": 14657,
+      "metadataCoverageRate": 1.0,
+      "titleOrUrlNameCoverage": 14657,
+      "titleOrUrlNameCoverageRate": 1.0,
+      "descriptionCoverage": 4429,
+      "categoryIdCoverage": 14657,
+      "lmdbVisualCoverage": 14657,
+      "lmdbVisualCoverageRate": 1.0,
+      "lmdbKeySuffix": "",
+      "fitbTotal": 3000,
+      "fitbUniqueGold": 3000,
+      "fitbResolvedAllFeatures": 3000,
+      "fitbExcludedMissingId": 0,
+      "fitbExcludedMissingMeta": 0,
+      "fitbExcludedMissingVisual": 0,
+      "fitbApparelTargetCount": 863,
+      "fitbApparelTargetWithApparelCtxCount": 752,
+      "fitbApparelAll4CandsApparelCount": 861,
+      "rawGoldPositionCounts": {
+        "0": 760,
+        "1": 774,
+        "2": 739,
+        "3": 727
+      }
+    },
+    "test": {
+      "outfits": 15145,
+      "uniqueItems": 70035,
+      "metadataCoverage": 70035,
+      "metadataCoverageRate": 1.0,
+      "titleOrUrlNameCoverage": 70035,
+      "titleOrUrlNameCoverageRate": 1.0,
+      "descriptionCoverage": 17907,
+      "categoryIdCoverage": 70035,
+      "lmdbVisualCoverage": 70035,
+      "lmdbVisualCoverageRate": 1.0,
+      "lmdbKeySuffix": "",
+      "fitbTotal": 15145,
+      "fitbUniqueGold": 15145,
+      "fitbResolvedAllFeatures": 15145,
+      "fitbExcludedMissingId": 0,
+      "fitbExcludedMissingMeta": 0,
+      "fitbExcludedMissingVisual": 0,
+      "fitbApparelTargetCount": 4682,
+      "fitbApparelTargetWithApparelCtxCount": 3865,
+      "fitbApparelAll4CandsApparelCount": 4682,
+      "rawGoldPositionCounts": {
+        "0": 3745,
+        "1": 3758,
+        "2": 3855,
+        "3": 3787
+      }
+    }
+  },
+  "disjointItemOverlaps": {
+    "train_valid": 3781,
+    "train_test": 84,
+    "valid_test": 34
+  }
+}

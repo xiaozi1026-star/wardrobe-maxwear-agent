@@ -1,0 +1,595 @@
+{
+  "generatedAt": "2026-12-30T13:40:20.327Z",
+  "totalQueries": 600,
+  "summaryAcrossAll600Queries": {
+    "overallFullHit1": 0.27,
+    "overallNoPhysicsHit1": 0.2135,
+    "exactTieAtTop1Count": 0,
+    "exactTieAtTop1Rate": 0,
+    "nearTie1e3AtTop1Count": 38,
+    "nearTie1e3AtTop1Rate": 0.0633,
+    "goldStrictlyBelowTop1Count": 438,
+    "goldStrictlyBelowTop1Rate": 0.73,
+    "goldEaseHardBlockedInScorerCount": 0,
+    "goldEaseHardBlockedInScorerRate": 0,
+    "goldEaseSoftPenalizedInScorerCount": 274,
+    "goldEaseSoftPenalizedInScorerRate": 0.4567,
+    "goldDemotedToNonTop1ByPhysicsCount": 29,
+    "goldDemotedToNonTop1ByPhysicsRate": 0.0483,
+    "goldNotTop1WithLowerPhysicsThanWinnerCount": 360,
+    "goldNotTop1WithLowerPhysicsThanWinnerRate": 0.6,
+    "groundTruthSelfFlaggedAsViolationCount": 150,
+    "groundTruthSelfFlaggedAsViolationRate": 0.25,
+    "groundTruthSelfFlaggedEaseBlockCount": 80,
+    "groundTruthSelfFlaggedSeasonConflictCount": 85
+  },
+  "circularityExplanation": {
+    "finding": "eval/run_eval.ts 的 inspect()（计算 physicalViolationRate）与 src/engine/evaluator.ts 的 physicalScore() 共用完全同一套手工松量表（ordinalToClearance + fit）和冷暖/Clo 一致性公式。",
+    "evidence": "原 600 题中真实穿搭参考答案（Ground Truth）自身就有高达 150/600 (25%) 被该手工规则标为“物理违规”（Polyvore 因角色/属性 100% 随机模拟，GT 违规率高达 43%+；POG 因厚薄/版型大量随机补全，GT 违规率也达 15%+）。因此“MaxWear Full 违规率远低于 Random/No-Physics”属于同规则自评的循环收益，不能证明排序器学会了真实穿搭兼容性。"
+  },
+  "protocols": {
+    "polyvore-disjoint-fitb": {
+      "nQueries": 200,
+      "fullHit1": 0.27,
+      "noPhysicsHit1": 0.2313,
+      "attributeProvenanceOnQueryItems": {
+        "nItemsAnalyzed": 1585,
+        "realMetadataAttrs": {
+          "count": 0,
+          "ratio": 0,
+          "note": "仅 item_id、套装归属与 FITB 题目结构来自 HF owj0421/polyvore-outfits，12 维属性中无一维来自真实商品元数据"
+        },
+        "titleInferredAttrs": {
+          "count": 0,
+          "ratio": 0,
+          "note": "prepare_datasets.ts 传入 title=\"\"，0 维来自标题词典推断"
+        },
+        "simulatedAttrs": {
+          "count": 12,
+          "ratio": 1,
+          "note": "12/12 维（含 role、category、color、length、fit、texture、thickness、clo、sleeves、season）全部由 PRNG rng(1247) 随机生成"
+        },
+        "perAttributeEstimatedBreakdown": {
+          "role": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "bottomSubType": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "colorOklch3D": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1,
+            "uniquePaletteColors": 11
+          },
+          "length": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "fit": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "texture": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "thickness": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "clo": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "sleeves": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          },
+          "season": {
+            "realMetadata": 0,
+            "titleInferred": 0,
+            "prngSimulated": 1
+          }
+        },
+        "empiricalDistributions": {
+          "roleCounts": [
+            412,
+            404,
+            376,
+            393
+          ],
+          "lengthCounts": [
+            375,
+            411,
+            386,
+            413
+          ],
+          "fitCounts": [
+            528,
+            538,
+            519
+          ],
+          "textureCounts": [
+            509,
+            531,
+            545
+          ],
+          "thicknessCounts": [
+            533,
+            520,
+            532
+          ],
+          "uniquePaletteColors": 11
+        }
+      },
+      "tieAndPositionDiagnostics": {
+        "exactTieAtTop1Count": 0,
+        "exactTieAtTop1Rate": 0,
+        "nearTie1e3AtTop1Count": 11,
+        "nearTie1e3AtTop1Rate": 0.055,
+        "anyPairExactTieCount": 0,
+        "anyPairNearTie1e3Count": 32,
+        "goldUniqueTop1Count": 54,
+        "goldTiedAtTop1Count": 0,
+        "goldStrictlyBelowTop1Count": 146,
+        "goldRankDistribution": {
+          "rank1": 54,
+          "rank2": 31,
+          "rank3": 59,
+          "rank4": 56
+        },
+        "goldPositionDistribution": [
+          59,
+          47,
+          52,
+          42
+        ],
+        "argmaxPositionDistribution": [
+          59,
+          45,
+          50,
+          46
+        ],
+        "hit1ByGoldPosition": [
+          0.2712,
+          0.1915,
+          0.3462,
+          0.2619
+        ],
+        "maxCandidatePermutationDiff": 0
+      },
+      "groundTruthPhysicsPenaltyDiagnostics": {
+        "goldEaseHardBlockedInScorerCount": 0,
+        "goldEaseHardBlockedInScorerRate": 0,
+        "goldEaseSoftPenalizedInScorerCount": 185,
+        "goldEaseSoftPenalizedInScorerRate": 0.925,
+        "goldRedundancyPenalizedCount": 132,
+        "goldRedundancyPenalizedRate": 0.66,
+        "goldDemotedByPhysicsCounterfactualCount": 23,
+        "goldDemotedToNonTop1ByPhysicsCount": 5,
+        "goldDemotedToNonTop1ByPhysicsRate": 0.025,
+        "goldPromotedByPhysicsCounterfactualCount": 25,
+        "goldNotTop1Total": 146,
+        "goldNotTop1WithLowerPhysicsThanWinnerCount": 111,
+        "goldNotTop1WithLowerPhysicsThanWinnerRateOfAll": 0.555,
+        "goldNotTop1WherePhysicsTermAloneWasDecisiveCount": 28,
+        "goldNotTop1WherePhysicsTermAloneWasDecisiveRateOfAll": 0.14,
+        "goldNotTop1WithEaseHardBlockCount": 0,
+        "goldNotTop1WithEaseSoftPenaltyCount": 132,
+        "goldNotTop1WithThermalOrCloLowerCount": 104
+      },
+      "circularityAudit": {
+        "groundTruthSelfFlaggedAsPhysicalViolationCount": 87,
+        "groundTruthSelfFlaggedAsPhysicalViolationRate": 0.435,
+        "groundTruthSelfFlaggedEaseBlockCount": 69,
+        "groundTruthSelfFlaggedSeasonConflictCount": 31,
+        "fullModelTop1ViolationRate": 0.425,
+        "noPhysicsModelTop1ViolationRate": 0.4833,
+        "violationReductionFromSharedRule": 0.0583
+      }
+    },
+    "pog-warm-hub": {
+      "nQueries": 200,
+      "fullHit1": 0.255,
+      "noPhysicsHit1": 0.2154,
+      "attributeProvenanceOnQueryItems": {
+        "nItemsAnalyzed": 1031,
+        "realMetadataAttrs": {
+          "count": 0,
+          "ratio": 0,
+          "note": "POG 原始 category 哈希仅用于负采样分组（未输入 12D 排序特征）；12 维数值属性无一维来自真实实测/结构化标签"
+        },
+        "titleInferredAttrs": {
+          "ratio": 0.5253,
+          "note": "role/bottomSubType/sleeves 靠极简中文正则推断；color/length/fit/texture/thickness/season 仅在命中极窄关键词时推断，其余回落 PRNG"
+        },
+        "simulatedAttrs": {
+          "ratio": 0.4747,
+          "note": "按 prepare_datasets.ts 未命中正则分支（如 fit=1, thickness=1, length∈{1,2}, texture∈{0,1}）无偏反推精确 PRNG 补全占比"
+        },
+        "perAttributeEstimatedBreakdown": {
+          "role": {
+            "realMetadata": 0,
+            "titleInferred": 1,
+            "prngSimulated": 0
+          },
+          "bottomSubType": {
+            "realMetadata": 0,
+            "titleInferred": 1,
+            "prngSimulated": 0
+          },
+          "colorOklch3D": {
+            "realMetadata": 0,
+            "titleInferred": 0.4665,
+            "prngSimulated": 0.5335,
+            "uniquePaletteColors": 11,
+            "note": "即便命中色词也被量化到 11 个固定色卡"
+          },
+          "length": {
+            "realMetadata": 0,
+            "titleInferred": 0.1271,
+            "prngSimulated": 0.8729
+          },
+          "fit": {
+            "realMetadata": 0,
+            "titleInferred": 0.7265,
+            "prngSimulated": 0.2735
+          },
+          "texture": {
+            "realMetadata": 0,
+            "titleInferred": 0.2464,
+            "prngSimulated": 0.7536
+          },
+          "thickness": {
+            "realMetadata": 0,
+            "titleInferred": 0.3307,
+            "prngSimulated": 0.6693
+          },
+          "clo": {
+            "realMetadata": 0,
+            "titleInferred": 0.3307,
+            "prngSimulated": 1,
+            "note": "由 ISO 基准乘以 (0.9+0.2*random) 合成，且其中 thickness 本身高度模拟"
+          },
+          "sleeves": {
+            "realMetadata": 0,
+            "titleInferred": 1,
+            "prngSimulated": 0
+          },
+          "season": {
+            "realMetadata": 0,
+            "titleInferredExplicitWord": 0.213,
+            "titleInferredTotal": 0.4733,
+            "prngSimulated": 0.5267,
+            "explicitSeasonOverrideCount": 140
+          }
+        },
+        "empiricalDistributions": {
+          "roleCounts": [
+            100,
+            156,
+            166,
+            609
+          ],
+          "subCounts": [
+            422,
+            547,
+            23,
+            39
+          ],
+          "lengthCounts": [
+            301,
+            199,
+            251,
+            280
+          ],
+          "fitCounts": [
+            358,
+            94,
+            579
+          ],
+          "textureCounts": [
+            285,
+            233,
+            513
+          ],
+          "thicknessCounts": [
+            372,
+            230,
+            429
+          ],
+          "seasonCounts": {
+            "s0": 297,
+            "s05": 181,
+            "s1": 553
+          },
+          "colorCountsSorted": [
+            50,
+            50,
+            51,
+            54,
+            58,
+            72,
+            83,
+            84,
+            97,
+            148,
+            284
+          ]
+        }
+      },
+      "tieAndPositionDiagnostics": {
+        "exactTieAtTop1Count": 0,
+        "exactTieAtTop1Rate": 0,
+        "nearTie1e3AtTop1Count": 13,
+        "nearTie1e3AtTop1Rate": 0.065,
+        "anyPairExactTieCount": 0,
+        "anyPairNearTie1e3Count": 22,
+        "goldUniqueTop1Count": 51,
+        "goldTiedAtTop1Count": 0,
+        "goldStrictlyBelowTop1Count": 149,
+        "goldRankDistribution": {
+          "rank1": 51,
+          "rank2": 44,
+          "rank3": 56,
+          "rank4": 49
+        },
+        "goldPositionDistribution": [
+          56,
+          46,
+          50,
+          48
+        ],
+        "argmaxPositionDistribution": [
+          61,
+          45,
+          40,
+          54
+        ],
+        "hit1ByGoldPosition": [
+          0.3393,
+          0.2174,
+          0.22,
+          0.2292
+        ],
+        "maxCandidatePermutationDiff": 0
+      },
+      "groundTruthPhysicsPenaltyDiagnostics": {
+        "goldEaseHardBlockedInScorerCount": 0,
+        "goldEaseHardBlockedInScorerRate": 0,
+        "goldEaseSoftPenalizedInScorerCount": 41,
+        "goldEaseSoftPenalizedInScorerRate": 0.205,
+        "goldRedundancyPenalizedCount": 1,
+        "goldRedundancyPenalizedRate": 0.005,
+        "goldDemotedByPhysicsCounterfactualCount": 31,
+        "goldDemotedToNonTop1ByPhysicsCount": 13,
+        "goldDemotedToNonTop1ByPhysicsRate": 0.065,
+        "goldPromotedByPhysicsCounterfactualCount": 31,
+        "goldNotTop1Total": 149,
+        "goldNotTop1WithLowerPhysicsThanWinnerCount": 132,
+        "goldNotTop1WithLowerPhysicsThanWinnerRateOfAll": 0.66,
+        "goldNotTop1WherePhysicsTermAloneWasDecisiveCount": 46,
+        "goldNotTop1WherePhysicsTermAloneWasDecisiveRateOfAll": 0.23,
+        "goldNotTop1WithEaseHardBlockCount": 0,
+        "goldNotTop1WithEaseSoftPenaltyCount": 31,
+        "goldNotTop1WithThermalOrCloLowerCount": 130
+      },
+      "circularityAudit": {
+        "groundTruthSelfFlaggedAsPhysicalViolationCount": 33,
+        "groundTruthSelfFlaggedAsPhysicalViolationRate": 0.165,
+        "groundTruthSelfFlaggedEaseBlockCount": 2,
+        "groundTruthSelfFlaggedSeasonConflictCount": 31,
+        "fullModelTop1ViolationRate": 0.03,
+        "noPhysicsModelTop1ViolationRate": 0.1913,
+        "violationReductionFromSharedRule": 0.1613
+      }
+    },
+    "pog-item-cold": {
+      "nQueries": 200,
+      "fullHit1": 0.285,
+      "noPhysicsHit1": 0.1938,
+      "attributeProvenanceOnQueryItems": {
+        "nItemsAnalyzed": 1040,
+        "realMetadataAttrs": {
+          "count": 0,
+          "ratio": 0,
+          "note": "POG 原始 category 哈希仅用于负采样分组（未输入 12D 排序特征）；12 维数值属性无一维来自真实实测/结构化标签"
+        },
+        "titleInferredAttrs": {
+          "ratio": 0.494,
+          "note": "role/bottomSubType/sleeves 靠极简中文正则推断；color/length/fit/texture/thickness/season 仅在命中极窄关键词时推断，其余回落 PRNG"
+        },
+        "simulatedAttrs": {
+          "ratio": 0.506,
+          "note": "按 prepare_datasets.ts 未命中正则分支（如 fit=1, thickness=1, length∈{1,2}, texture∈{0,1}）无偏反推精确 PRNG 补全占比"
+        },
+        "perAttributeEstimatedBreakdown": {
+          "role": {
+            "realMetadata": 0,
+            "titleInferred": 1,
+            "prngSimulated": 0
+          },
+          "bottomSubType": {
+            "realMetadata": 0,
+            "titleInferred": 1,
+            "prngSimulated": 0
+          },
+          "colorOklch3D": {
+            "realMetadata": 0,
+            "titleInferred": 0.3442,
+            "prngSimulated": 0.6558,
+            "uniquePaletteColors": 11,
+            "note": "即便命中色词也被量化到 11 个固定色卡"
+          },
+          "length": {
+            "realMetadata": 0,
+            "titleInferred": 0.2654,
+            "prngSimulated": 0.7346
+          },
+          "fit": {
+            "realMetadata": 0,
+            "titleInferred": 0.6394,
+            "prngSimulated": 0.3606
+          },
+          "texture": {
+            "realMetadata": 0,
+            "titleInferred": 0.237,
+            "prngSimulated": 0.763
+          },
+          "thickness": {
+            "realMetadata": 0,
+            "titleInferred": 0.2702,
+            "prngSimulated": 0.7298
+          },
+          "clo": {
+            "realMetadata": 0,
+            "titleInferred": 0.2702,
+            "prngSimulated": 1,
+            "note": "由 ISO 基准乘以 (0.9+0.2*random) 合成，且其中 thickness 本身高度模拟"
+          },
+          "sleeves": {
+            "realMetadata": 0,
+            "titleInferred": 1,
+            "prngSimulated": 0
+          },
+          "season": {
+            "realMetadata": 0,
+            "titleInferredExplicitWord": 0.2925,
+            "titleInferredTotal": 0.4837,
+            "prngSimulated": 0.5163,
+            "explicitSeasonOverrideCount": 148
+          }
+        },
+        "empiricalDistributions": {
+          "roleCounts": [
+            177,
+            205,
+            202,
+            456
+          ],
+          "subCounts": [
+            584,
+            306,
+            43,
+            107
+          ],
+          "lengthCounts": [
+            338,
+            181,
+            201,
+            320
+          ],
+          "fitCounts": [
+            310,
+            125,
+            605
+          ],
+          "textureCounts": [
+            270,
+            259,
+            511
+          ],
+          "thicknessCounts": [
+            439,
+            253,
+            348
+          ],
+          "seasonCounts": {
+            "s0": 371,
+            "s05": 179,
+            "s1": 490
+          },
+          "colorCountsSorted": [
+            62,
+            72,
+            74,
+            76,
+            80,
+            87,
+            87,
+            91,
+            125,
+            126,
+            160
+          ]
+        }
+      },
+      "tieAndPositionDiagnostics": {
+        "exactTieAtTop1Count": 0,
+        "exactTieAtTop1Rate": 0,
+        "nearTie1e3AtTop1Count": 14,
+        "nearTie1e3AtTop1Rate": 0.07,
+        "anyPairExactTieCount": 0,
+        "anyPairNearTie1e3Count": 26,
+        "goldUniqueTop1Count": 57,
+        "goldTiedAtTop1Count": 0,
+        "goldStrictlyBelowTop1Count": 143,
+        "goldRankDistribution": {
+          "rank1": 57,
+          "rank2": 54,
+          "rank3": 46,
+          "rank4": 43
+        },
+        "goldPositionDistribution": [
+          45,
+          42,
+          62,
+          51
+        ],
+        "argmaxPositionDistribution": [
+          51,
+          34,
+          59,
+          56
+        ],
+        "hit1ByGoldPosition": [
+          0.2444,
+          0.2381,
+          0.3065,
+          0.3333
+        ],
+        "maxCandidatePermutationDiff": 0
+      },
+      "groundTruthPhysicsPenaltyDiagnostics": {
+        "goldEaseHardBlockedInScorerCount": 0,
+        "goldEaseHardBlockedInScorerRate": 0,
+        "goldEaseSoftPenalizedInScorerCount": 48,
+        "goldEaseSoftPenalizedInScorerRate": 0.24,
+        "goldRedundancyPenalizedCount": 1,
+        "goldRedundancyPenalizedRate": 0.005,
+        "goldDemotedByPhysicsCounterfactualCount": 19,
+        "goldDemotedToNonTop1ByPhysicsCount": 11,
+        "goldDemotedToNonTop1ByPhysicsRate": 0.055,
+        "goldPromotedByPhysicsCounterfactualCount": 35,
+        "goldNotTop1Total": 143,
+        "goldNotTop1WithLowerPhysicsThanWinnerCount": 117,
+        "goldNotTop1WithLowerPhysicsThanWinnerRateOfAll": 0.585,
+        "goldNotTop1WherePhysicsTermAloneWasDecisiveCount": 35,
+        "goldNotTop1WherePhysicsTermAloneWasDecisiveRateOfAll": 0.175,
+        "goldNotTop1WithEaseHardBlockCount": 0,
+        "goldNotTop1WithEaseSoftPenaltyCount": 37,
+        "goldNotTop1WithThermalOrCloLowerCount": 115
+      },
+      "circularityAudit": {
+        "groundTruthSelfFlaggedAsPhysicalViolationCount": 30,
+        "groundTruthSelfFlaggedAsPhysicalViolationRate": 0.15,
+        "groundTruthSelfFlaggedEaseBlockCount": 9,
+        "groundTruthSelfFlaggedSeasonConflictCount": 23,
+        "fullModelTop1ViolationRate": 0.05,
+        "noPhysicsModelTop1ViolationRate": 0.155,
+        "violationReductionFromSharedRule": 0.105
+      }
+    }
+  }
+}

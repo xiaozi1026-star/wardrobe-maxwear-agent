@@ -1,0 +1,357 @@
+{
+  "generatedAt": "2026-12-30T14:00:37Z",
+  "elapsedSec": 559.2,
+  "hardware": {
+    "device": "cuda",
+    "gpuName": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torchVersion": "2.14.1+cu126"
+  },
+  "datasetAudit": {
+    "fullOfficialTrain": 16995,
+    "fullOfficialValid": 3000,
+    "fullOfficialTest": 15145,
+    "apparelCoreTrain": 4112,
+    "apparelCoreValidStrictZeroOverlap": 178,
+    "apparelCoreValidExcludedTrainOverlap": 572,
+    "apparelCoreTestStrictZeroOverlap": 3845,
+    "apparelCoreTestExcludedTrainOverlap": 20,
+    "visualFeatureCoverage": 1.0,
+    "metadataCoverage": 1.0,
+    "explicitColorMetadataCoverageOnApparel": 0.4804,
+    "trainTestItemOverlapOnApparelCore": 0
+  },
+  "hyperparamsTunedStrictlyOnValid": {
+    "researchBestValidFullHit1": 0.637,
+    "researchBestValidApparelHit1": 0.6124,
+    "researchPlusPhysicsWeight": 0.25,
+    "browserBestKdLambda": 0.65,
+    "browserBestValidApparelHit1": 0.3483
+  },
+  "exportedBrowserWeights": {
+    "path": "src\\engine\\learnedWeights.ts",
+    "paramCount": 9825,
+    "rawFloat32Bytes": 39300,
+    "tsFileBytes": 53676
+  },
+  "fullOfficialDisjointTest": {
+    "nQuestions": 15145,
+    "nClusters": 11224,
+    "maxClusterSize": 2058,
+    "literatureReferences": {
+      "Vasileva_ECCV2018_Table5_TypeAware_Disjoint": 0.552,
+      "Sarkar_CVPR2022W_Table2_TypeAware_Disjoint": 0.5565,
+      "Sarkar_CVPR2022W_Table2_OutfitTransformer_Disjoint": 0.5948
+    },
+    "models": {
+      "Random Baseline": {
+        "hit1": 0.25,
+        "hit1Seeded": 0.2506,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ],
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "exactTieRate": 1.0,
+        "physicalViolationRate": null,
+        "vsRandom": {
+          "pointA": 0.25,
+          "ci95A": [
+            0.25,
+            0.25
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.0,
+          "ci95Diff": [
+            0.0,
+            0.0
+          ],
+          "strictlyPositive": false,
+          "nClusters": 11224,
+          "maxClusterSize": 2058,
+          "nBoot": 1000
+        }
+      },
+      "Category Co-occurrence Baseline": {
+        "hit1": 0.2501,
+        "hit1Seeded": 0.2473,
+        "ci95Hit1": [
+          0.25,
+          0.2502
+        ],
+        "mrr": 0.5209,
+        "ndcg5": 0.6404,
+        "exactTieRate": 0.9997,
+        "physicalViolationRate": null,
+        "vsRandom": {
+          "pointA": 0.2501,
+          "ci95A": [
+            0.25,
+            0.2502
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.0001,
+          "ci95Diff": [
+            -0.0,
+            0.0002
+          ],
+          "strictlyPositive": false,
+          "nClusters": 11224,
+          "maxClusterSize": 2058,
+          "nBoot": 1000
+        }
+      },
+      "Research Type-Aware Model (ResNet-34 + Text/Cat)": {
+        "hit1": 0.6051,
+        "hit1Seeded": 0.6051,
+        "ci95Hit1": [
+          0.5931,
+          0.6178
+        ],
+        "mrr": 0.7694,
+        "ndcg5": 0.828,
+        "exactTieRate": 0.0006,
+        "physicalViolationRate": null,
+        "vsRandom": {
+          "pointA": 0.6051,
+          "ci95A": [
+            0.5931,
+            0.6178
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.3551,
+          "ci95Diff": [
+            0.3431,
+            0.3678
+          ],
+          "strictlyPositive": true,
+          "nClusters": 11224,
+          "maxClusterSize": 2058,
+          "nBoot": 1000
+        }
+      }
+    }
+  },
+  "apparelCoreStrictDisjointTest": {
+    "nQuestions": 3845,
+    "nClusters": 3490,
+    "maxClusterSize": 50,
+    "models": {
+      "Random Baseline": {
+        "hit1": 0.25,
+        "hit1Seeded": 0.2572,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ],
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "exactTieRate": 1.0,
+        "physicalViolationRate": 0.0687,
+        "vsRandom": {
+          "pointA": 0.25,
+          "ci95A": [
+            0.25,
+            0.25
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.0,
+          "ci95Diff": [
+            0.0,
+            0.0
+          ],
+          "strictlyPositive": false,
+          "nClusters": 3490,
+          "maxClusterSize": 50,
+          "nBoot": 1000
+        }
+      },
+      "Category Co-occurrence Baseline": {
+        "hit1": 0.2596,
+        "hit1Seeded": 0.257,
+        "ci95Hit1": [
+          0.2528,
+          0.2659
+        ],
+        "mrr": 0.5282,
+        "ndcg5": 0.646,
+        "exactTieRate": 0.8114,
+        "physicalViolationRate": 0.0668,
+        "vsRandom": {
+          "pointA": 0.2596,
+          "ci95A": [
+            0.2528,
+            0.2659
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.0096,
+          "ci95Diff": [
+            0.0028,
+            0.0159
+          ],
+          "strictlyPositive": true,
+          "nClusters": 3490,
+          "maxClusterSize": 50,
+          "nBoot": 1000
+        }
+      },
+      "Research Type-Aware Model (ResNet-34 + Text/Cat)": {
+        "hit1": 0.5704,
+        "hit1Seeded": 0.5706,
+        "ci95Hit1": [
+          0.5541,
+          0.5865
+        ],
+        "mrr": 0.7475,
+        "ndcg5": 0.8116,
+        "exactTieRate": 0.0008,
+        "physicalViolationRate": 0.0692,
+        "vsRandom": {
+          "pointA": 0.5704,
+          "ci95A": [
+            0.5541,
+            0.5865
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.3204,
+          "ci95Diff": [
+            0.3041,
+            0.3365
+          ],
+          "strictlyPositive": true,
+          "nClusters": 3490,
+          "maxClusterSize": 50,
+          "nBoot": 1000
+        }
+      },
+      "Research Learned + Physics Guardrail": {
+        "hit1": 0.5714,
+        "hit1Seeded": 0.5714,
+        "ci95Hit1": [
+          0.5555,
+          0.587
+        ],
+        "mrr": 0.7477,
+        "ndcg5": 0.8117,
+        "exactTieRate": 0.0008,
+        "physicalViolationRate": 0.0676,
+        "vsRandom": {
+          "pointA": 0.5714,
+          "ci95A": [
+            0.5555,
+            0.587
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.3214,
+          "ci95Diff": [
+            0.3055,
+            0.337
+          ],
+          "strictlyPositive": true,
+          "nClusters": 3490,
+          "maxClusterSize": 50,
+          "nBoot": 1000
+        }
+      },
+      "Browser Deployable Model (Python pre-TS check)": {
+        "hit1": 0.3252,
+        "hit1Seeded": 0.3241,
+        "ci95Hit1": [
+          0.3106,
+          0.3393
+        ],
+        "mrr": 0.5776,
+        "ndcg5": 0.6834,
+        "exactTieRate": 0.0549,
+        "physicalViolationRate": 0.0614,
+        "vsRandom": {
+          "pointA": 0.3252,
+          "ci95A": [
+            0.3106,
+            0.3393
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.0752,
+          "ci95Diff": [
+            0.0606,
+            0.0893
+          ],
+          "strictlyPositive": true,
+          "nClusters": 3490,
+          "maxClusterSize": 50,
+          "nBoot": 1000
+        }
+      }
+    },
+    "pairedBootstrapPython": {
+      "browser_vs_random": {
+        "pointA": 0.3252,
+        "ci95A": [
+          0.3106,
+          0.3393
+        ],
+        "pointB": 0.25,
+        "pointDiff": 0.0752,
+        "ci95Diff": [
+          0.0606,
+          0.0893
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "maxClusterSize": 50,
+        "nBoot": 1000
+      },
+      "browser_vs_cooccurrence": {
+        "pointA": 0.3252,
+        "ci95A": [
+          0.3106,
+          0.3393
+        ],
+        "pointB": 0.2596,
+        "pointDiff": 0.0655,
+        "ci95Diff": [
+          0.0507,
+          0.0812
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "maxClusterSize": 50,
+        "nBoot": 1000
+      },
+      "research_vs_cooccurrence": {
+        "pointA": 0.5704,
+        "ci95A": [
+          0.5541,
+          0.5865
+        ],
+        "pointB": 0.2596,
+        "pointDiff": 0.3107,
+        "ci95Diff": [
+          0.2936,
+          0.3284
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "maxClusterSize": 50,
+        "nBoot": 1000
+      },
+      "research_vs_browser": {
+        "pointA": 0.5704,
+        "ci95A": [
+          0.5541,
+          0.5865
+        ],
+        "pointB": 0.3252,
+        "pointDiff": 0.2452,
+        "ci95Diff": [
+          0.2247,
+          0.2649
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "maxClusterSize": 50,
+        "nBoot": 1000
+      }
+    }
+  }
+}

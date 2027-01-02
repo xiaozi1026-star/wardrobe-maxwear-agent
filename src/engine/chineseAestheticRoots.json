@@ -1,0 +1,20 @@
+{
+  "attributes": [
+    {"stripe":"条纹|条子|条衫|细条|striped?|pinstripe", "check":"格纹|格子|千鸟格|plaid|check|gingham", "print":"碎花|印花|图案|波点|豹纹|刺绣|印字|print|floral|polka|leopard|graphic", "solid":"纯色|素色|净色|solid|plain"},
+    {"smooth":"丝绸|真丝|丝光|光面|缎|醋酸|皮革|垂感|垂坠|silk|satin|smooth|leather", "fuzzy":"羊绒|毛绒|绒毛|毛衣|毛呢|双面呢|抓绒|马海毛|cashmere|mohair|fuzzy|fleece", "balanced":"棉|亚麻|牛仔|牛津纺|西装|cotton|linen|denim|oxford|balanced"},
+    {"cropped":"短款|短版|短裤|短裙|九分|七分|cropped|shorts|mini skirt", "mid_long":"中长|中裙|及膝|过膝|midi|knee.length|mid.long", "long":"长款|长版|长裤|长裙|及踝|拖地|maxi|full.length|long coat", "regular":"常规款|常规长度|标准款|regular length"},
+    {"slim":"紧身|修身|贴身|包臀|小脚|铅笔|slim|skinny|fitted", "oversized":"宽松|阔腿|宽腿|落肩|廓形|大码|oversize|loose|relaxed|wide.leg", "regular":"直筒|合身|标准版|常规版|straight|regular fit"}
+  ],
+  "roots": {
+    "cashmere":"羊绒|cashmere", "wool":"羊毛|呢子|毛呢|双面呢|wool", "turtleneck":"高领|turtleneck|roll.neck",
+    "knit":"针织|毛衣|羊绒衫|毛衫|sweater|knit|jumper", "oxford":"牛津纺|牛津布|oxford", "shirt":"衬衫|衬衣|blouse|shirt",
+    "coat":"大衣|双面呢|overcoat|coat", "highwaist":"高腰|high.waist|high.rise", "wide":"阔腿|宽腿|wide.leg",
+    "tailored":"西裤|西装|西服|正装|正肩|tailored|suit|blazer|slacks", "drape":"垂感|垂坠|drape|flowy",
+    "ankle":"九分|及踝|ankle", "straight":"直筒|直身|straight", "denim":"牛仔|jeans|denim",
+    "aline":"a字|a.line", "pleat":"百褶|褶皱|pleat", "skirt":"裙|skirt", "pants":"裤|pants|trousers|jeans",
+    "sport":"运动|跑步|瑜伽|速干|sport|athletic|jogger", "hood":"连帽|卫衣|hoodie|sweatshirt",
+    "casual":"休闲|casual", "office":"通勤|职业|office|business", "retro":"复古|vintage|retro", "street":"潮牌|街头|street",
+    "summer":"夏|短袖|summer|short.sleeve", "winter":"冬|加绒|加厚|winter|thermal", "light":"薄|lightweight",
+    "black":"黑|black", "white":"白|white", "gray":"灰|grey|gray", "blue":"蓝|藏青|blue|navy", "red":"红|red", "beige":"米色|燕麦|杏色|beige"
+  }
+}

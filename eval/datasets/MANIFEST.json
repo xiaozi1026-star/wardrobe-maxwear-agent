@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "stats": {
+    "polyvore-disjoint-fitb": {
+      "mode": "HF disjoint FITB real IDs/questions, simulated 12D incl. roles; family=item_id",
+      "sha256": "e19db05a74fbb744e86b8412d721e72a4babf57b1dba32e67919f05cb8583e87",
+      "train": 100,
+      "valid": 100,
+      "test": 200,
+      "items": 2582,
+      "queries": 200,
+      "skipped": 0
+    },
+    "pog-warm-hub": {
+      "mode": "POG apparel projection, title inference + simulated missing attributes",
+      "sha256": "83b703d086e9099f1c7c5b57f282040aaa8504935e717e1832375e227282d78c",
+      "train": 8000,
+      "valid": 100,
+      "test": 4200,
+      "items": 20901,
+      "queries": 200,
+      "skipped": 2330
+    },
+    "pog-item-cold": {
+      "mode": "POG apparel projection, title inference + simulated missing attributes",
+      "sha256": "98da3d1f5dc9ee3faed3af063e794e0480cf9d0cd2926cec7b68d21b945cbc71",
+      "train": 8000,
+      "valid": 100,
+      "test": 500,
+      "items": 16019,
+      "queries": 200,
+      "skipped": 1
+    }
+  },
+  "sources": [
+    "Vasileva et al. ECCV 2018 https://huggingface.co/datasets/owj0421/polyvore-outfits (license other)",
+    "Chen et al. SIGIR 2019 https://github.com/wenyuer/POG (no explicit data redistribution license verified)"
+  ],
+  "terms": "Research evaluation only. Verify upstream rights before redistribution. No images, URLs of goods, user records or raw titles in slices.",
+  "sampling": "POG first 200k outfits and first 5M item rows via eval/source.ts. Apparel-only subsets. Family proxy = normalized title digest. Near group = sorted family prefix of length max(2,n-1). Warm threshold 3. Cold negatives from same test category. Seeds in prepare_datasets.ts."
+}

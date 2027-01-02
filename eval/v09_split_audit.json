@@ -1,0 +1,102 @@
+{
+  "cohort": 107741,
+  "giant": 102865,
+  "creatorOverlap": null,
+  "splits": {
+    "train": {
+      "counts": {
+        "rawItems": 151292,
+        "clusters": 1,
+        "outfits": 102865,
+        "projectedSets": 91395,
+        "items": 91776,
+        "titles": 91496,
+        "families": 91354,
+        "candidateTitles": 91401
+      },
+      "questions": 199050,
+      "labels": {
+        "3": 49729,
+        "0": 49830,
+        "2": 49966,
+        "1": 49525
+      },
+      "sha256": "32eefa32c679314de2584c1eea8fed206048694dbcccf8f40da01508786b7810"
+    },
+    "valid": {
+      "counts": {
+        "rawItems": 8314,
+        "clusters": 2234,
+        "outfits": 2506,
+        "projectedSets": 2471,
+        "items": 5146,
+        "titles": 5145,
+        "families": 5145,
+        "candidateTitles": 4458
+      },
+      "questions": 2444,
+      "labels": {
+        "1": 617,
+        "3": 665,
+        "2": 600,
+        "0": 562
+      },
+      "sha256": "ffccd9350c7fd72018c04352ace1a214aa0114392f6192da09dd3a48db7e40b2"
+    },
+    "test": {
+      "counts": {
+        "rawItems": 7822,
+        "clusters": 2124,
+        "outfits": 2370,
+        "projectedSets": 2341,
+        "items": 4834,
+        "titles": 4834,
+        "families": 4834,
+        "candidateTitles": 4203
+      },
+      "questions": 2305,
+      "labels": {
+        "3": 592,
+        "1": 564,
+        "0": 586,
+        "2": 563
+      },
+      "sha256": "b3e0e93d2106b6eee2ed2c04cf7641433f0f69eeaf49efc8c72d8b8348def176"
+    }
+  },
+  "intersections": {
+    "train-valid": {
+      "rawItems": 0,
+      "clusters": 0,
+      "outfits": 0,
+      "projectedSets": 0,
+      "items": 0,
+      "titles": 0,
+      "families": 0,
+      "candidateTitles": 0,
+      "candidateVsPositive": 0
+    },
+    "train-test": {
+      "rawItems": 0,
+      "clusters": 0,
+      "outfits": 0,
+      "projectedSets": 0,
+      "items": 0,
+      "titles": 0,
+      "families": 0,
+      "candidateTitles": 0,
+      "candidateVsPositive": 0
+    },
+    "valid-test": {
+      "rawItems": 0,
+      "clusters": 0,
+      "outfits": 0,
+      "projectedSets": 0,
+      "items": 0,
+      "titles": 0,
+      "families": 0,
+      "candidateTitles": 0,
+      "candidateVsPositive": 0
+    }
+  }
+}

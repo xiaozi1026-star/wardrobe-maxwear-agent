@@ -1,0 +1,402 @@
+{
+  "generatedAt": "2026-12-30T14:54:35.680Z",
+  "datasetVersions": {
+    "polyvore-disjoint-fitb": "HF disjoint FITB real IDs/questions, simulated 12D incl. roles; family=item_id v1 n=200 SHA-256 e19db05a74fbb744e86b8412d721e72a4babf57b1dba32e67919f05cb8583e87",
+    "pog-warm-hub": "POG apparel projection, title inference + simulated missing attributes v1 n=200 SHA-256 83b703d086e9099f1c7c5b57f282040aaa8504935e717e1832375e227282d78c",
+    "pog-item-cold": "POG apparel projection, title inference + simulated missing attributes v1 n=200 SHA-256 98da3d1f5dc9ee3faed3af063e794e0480cf9d0cd2926cec7b68d21b945cbc71"
+  },
+  "protocols": {
+    "polyvore-disjoint-fitb": [
+      {
+        "model": "Random Baseline",
+        "hit1": 0.25,
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "macroHubHit1": 0.25,
+        "physicalViolationRate": 0.4363,
+        "redundancyErrorRate": 0.0063,
+        "avgWearDaysGain": 14.5344,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "model": "Popularity (Train Degree)",
+        "hit1": 0.25,
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "macroHubHit1": 0.25,
+        "physicalViolationRate": 0.4363,
+        "redundancyErrorRate": 0.0063,
+        "avgWearDaysGain": 14.5344,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "model": "Category-Role Co-occurrence",
+        "hit1": 0.2192,
+        "mrr": 0.5044,
+        "ndcg5": 0.6283,
+        "macroHubHit1": 0.2383,
+        "physicalViolationRate": 0.4783,
+        "redundancyErrorRate": 0.0075,
+        "avgWearDaysGain": 12.9593,
+        "ci95Hit1": [
+          0.1721,
+          0.2663
+        ]
+      },
+      {
+        "model": "Item-KNN (12D Cosine)",
+        "hit1": 0.26,
+        "mrr": 0.5325,
+        "ndcg5": 0.6495,
+        "macroHubHit1": 0.2605,
+        "physicalViolationRate": 0.415,
+        "redundancyErrorRate": 0.015,
+        "avgWearDaysGain": 14.069,
+        "ci95Hit1": [
+          0.2,
+          0.325
+        ]
+      },
+      {
+        "model": "MaxWear w/o Physics (No Clo & GB/T 1335)",
+        "hit1": 0.2313,
+        "mrr": 0.5002,
+        "ndcg5": 0.6246,
+        "macroHubHit1": 0.2234,
+        "physicalViolationRate": 0.4833,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 13.1684,
+        "ci95Hit1": [
+          0.1767,
+          0.2813
+        ]
+      },
+      {
+        "model": "MaxWear w/o OKLCH Color (No CIEDE2000)",
+        "hit1": 0.26,
+        "mrr": 0.5154,
+        "ndcg5": 0.6358,
+        "macroHubHit1": 0.25,
+        "physicalViolationRate": 0.42,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 15.2396,
+        "ci95Hit1": [
+          0.195,
+          0.32
+        ]
+      },
+      {
+        "model": "MaxWear w/o Texture & Proportion",
+        "hit1": 0.26,
+        "mrr": 0.5096,
+        "ndcg5": 0.6312,
+        "macroHubHit1": 0.2549,
+        "physicalViolationRate": 0.415,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 15.3203,
+        "ci95Hit1": [
+          0.195,
+          0.315
+        ]
+      },
+      {
+        "model": "MaxWear w/o Redundancy Guard",
+        "hit1": 0.26,
+        "mrr": 0.5221,
+        "ndcg5": 0.6411,
+        "macroHubHit1": 0.2562,
+        "physicalViolationRate": 0.315,
+        "redundancyErrorRate": 0.01,
+        "avgWearDaysGain": 18.9829,
+        "ci95Hit1": [
+          0.2,
+          0.32
+        ]
+      },
+      {
+        "model": "MaxWear Full (Physics + OKLCH + Submodular)",
+        "hit1": 0.27,
+        "mrr": 0.5158,
+        "ndcg5": 0.6359,
+        "macroHubHit1": 0.2616,
+        "physicalViolationRate": 0.425,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 15.1006,
+        "ci95Hit1": [
+          0.21,
+          0.33
+        ]
+      }
+    ],
+    "pog-warm-hub": [
+      {
+        "model": "Random Baseline",
+        "hit1": 0.25,
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "macroHubHit1": 0.25,
+        "physicalViolationRate": 0.17,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 24.8061,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "model": "Popularity (Train Degree)",
+        "hit1": 0.3238,
+        "mrr": 0.5752,
+        "ndcg5": 0.6815,
+        "macroHubHit1": 0.3149,
+        "physicalViolationRate": 0.1629,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 24.9733,
+        "ci95Hit1": [
+          0.2725,
+          0.3742
+        ]
+      },
+      {
+        "model": "Category-Role Co-occurrence",
+        "hit1": 0.2383,
+        "mrr": 0.5128,
+        "ndcg5": 0.6344,
+        "macroHubHit1": 0.2309,
+        "physicalViolationRate": 0.1554,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 25.2848,
+        "ci95Hit1": [
+          0.2258,
+          0.2513
+        ]
+      },
+      {
+        "model": "Item-KNN (12D Cosine)",
+        "hit1": 0.24,
+        "mrr": 0.5225,
+        "ndcg5": 0.6421,
+        "macroHubHit1": 0.3071,
+        "physicalViolationRate": 0.125,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 26.3031,
+        "ci95Hit1": [
+          0.185,
+          0.3
+        ]
+      },
+      {
+        "model": "MaxWear w/o Physics (No Clo & GB/T 1335)",
+        "hit1": 0.2154,
+        "mrr": 0.5022,
+        "ndcg5": 0.6266,
+        "macroHubHit1": 0.2325,
+        "physicalViolationRate": 0.1913,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 24.0666,
+        "ci95Hit1": [
+          0.1642,
+          0.2679
+        ]
+      },
+      {
+        "model": "MaxWear w/o OKLCH Color (No CIEDE2000)",
+        "hit1": 0.215,
+        "mrr": 0.5054,
+        "ndcg5": 0.6292,
+        "macroHubHit1": 0.2609,
+        "physicalViolationRate": 0.03,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 29.1329,
+        "ci95Hit1": [
+          0.16,
+          0.275
+        ]
+      },
+      {
+        "model": "MaxWear w/o Texture & Proportion",
+        "hit1": 0.23,
+        "mrr": 0.5046,
+        "ndcg5": 0.6281,
+        "macroHubHit1": 0.2339,
+        "physicalViolationRate": 0.03,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 29.1329,
+        "ci95Hit1": [
+          0.17,
+          0.285
+        ]
+      },
+      {
+        "model": "MaxWear w/o Redundancy Guard",
+        "hit1": 0.255,
+        "mrr": 0.5204,
+        "ndcg5": 0.64,
+        "macroHubHit1": 0.2377,
+        "physicalViolationRate": 0.03,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 29.1329,
+        "ci95Hit1": [
+          0.195,
+          0.31
+        ]
+      },
+      {
+        "model": "MaxWear Full (Physics + OKLCH + Submodular)",
+        "hit1": 0.255,
+        "mrr": 0.5196,
+        "ndcg5": 0.6393,
+        "macroHubHit1": 0.2377,
+        "physicalViolationRate": 0.03,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 29.1329,
+        "ci95Hit1": [
+          0.195,
+          0.31
+        ]
+      }
+    ],
+    "pog-item-cold": [
+      {
+        "model": "Random Baseline",
+        "hit1": 0.25,
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "macroHubHit1": 0.25,
+        "physicalViolationRate": 0.16,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 25.0359,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "model": "Popularity (Train Degree)",
+        "hit1": 0.25,
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "macroHubHit1": 0.25,
+        "physicalViolationRate": 0.16,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 25.0359,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "model": "Category-Role Co-occurrence",
+        "hit1": 0.2554,
+        "mrr": 0.5246,
+        "ndcg5": 0.6433,
+        "macroHubHit1": 0.265,
+        "physicalViolationRate": 0.1608,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 24.9907,
+        "ci95Hit1": [
+          0.2388,
+          0.2729
+        ]
+      },
+      {
+        "model": "Item-KNN (12D Cosine)",
+        "hit1": 0.225,
+        "mrr": 0.5137,
+        "ndcg5": 0.6356,
+        "macroHubHit1": 0.2714,
+        "physicalViolationRate": 0.13,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 25.8971,
+        "ci95Hit1": [
+          0.165,
+          0.28
+        ]
+      },
+      {
+        "model": "MaxWear w/o Physics (No Clo & GB/T 1335)",
+        "hit1": 0.1938,
+        "mrr": 0.4907,
+        "ndcg5": 0.6181,
+        "macroHubHit1": 0.2324,
+        "physicalViolationRate": 0.155,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 24.9423,
+        "ci95Hit1": [
+          0.1462,
+          0.2417
+        ]
+      },
+      {
+        "model": "MaxWear w/o OKLCH Color (No CIEDE2000)",
+        "hit1": 0.28,
+        "mrr": 0.5508,
+        "ndcg5": 0.6635,
+        "macroHubHit1": 0.2462,
+        "physicalViolationRate": 0.055,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 28.1183,
+        "ci95Hit1": [
+          0.22,
+          0.345
+        ]
+      },
+      {
+        "model": "MaxWear w/o Texture & Proportion",
+        "hit1": 0.31,
+        "mrr": 0.565,
+        "ndcg5": 0.6738,
+        "macroHubHit1": 0.3021,
+        "physicalViolationRate": 0.06,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 27.9004,
+        "ci95Hit1": [
+          0.25,
+          0.375
+        ]
+      },
+      {
+        "model": "MaxWear w/o Redundancy Guard",
+        "hit1": 0.285,
+        "mrr": 0.5492,
+        "ndcg5": 0.6619,
+        "macroHubHit1": 0.2848,
+        "physicalViolationRate": 0.045,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 28.3124,
+        "ci95Hit1": [
+          0.225,
+          0.345
+        ]
+      },
+      {
+        "model": "MaxWear Full (Physics + OKLCH + Submodular)",
+        "hit1": 0.285,
+        "mrr": 0.5504,
+        "ndcg5": 0.6629,
+        "macroHubHit1": 0.2848,
+        "physicalViolationRate": 0.05,
+        "redundancyErrorRate": 0,
+        "avgWearDaysGain": 28.1209,
+        "ci95Hit1": [
+          0.225,
+          0.345
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "排序使用 scoreFeatureRankInput 兼容性代理，不等价于运行完整衣橱级次模优化。Warm 按桶匹配仍有桶内度差。",
+    "研究切片，非官方全量分数。Vasileva et al. ECCV 2018（HF license other），Chen et al. SIGIR 2019（未核实再分发授权）。详见 eval/datasets/MANIFEST.json。",
+    "Polyvore 公开题目无服装属性，角色和属性模拟。POG 仅保留标题识别服装，标题推断与模拟补全混合。家族以商品 ID 或规范化标题近似。",
+    "Random 为均匀随机排列的精确期望。平分按随机破平期望。KNN 使用原始 12 维余弦。宏平均按目标品类。CI 为同种子 1000 次按题重采样百分位数，未校正题间相关性。",
+    "违规率按离散松量视为已确认的硬阻塞或夏冬单件 Clo ≤0.2 与 ≥0.5 冲突。重复要求同角色、下装子类、长短和版型且 OKLab 距离 <0.1。",
+    "年化天数为 365 × marginal 增益代理，假设 12 个空缺轮换位，每题至多新增一套，以松量系数折算，冲突或重复计零。非穿着观测。"
+  ]
+}

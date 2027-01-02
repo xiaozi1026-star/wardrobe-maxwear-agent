@@ -1,0 +1,35 @@
+# Version control & local secrets
+.git/
+.gitignore
+.github/
+.env
+.env.*
+!.env.example
+
+# Local dependencies & build outputs (rebuilt cleanly inside container)
+node_modules/
+dist/
+dist-ssr/
+
+# Local Python training env, datasets, caches & model checkpoints (multi-GB!)
+.venv-train/
+__pycache__/
+*.pyc
+eval/
+*.pt
+*.pth
+*.bin
+*.mdb
+*.npy
+*.npz
+
+# Historical release archives, tests, docs & helper scripts (not needed at runtime)
+releases/
+docs/
+tests/
+scripts/
+
+# OS & editor artifacts
+*.log
+.DS_Store
+Thumbs.db

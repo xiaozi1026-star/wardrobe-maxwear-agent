@@ -1,0 +1,585 @@
+{
+  "version": "0.9.0-experimental",
+  "decision": "KEEP_EXPERIMENTAL",
+  "reason": "Positive paired diagnostic deltas, no demonstrated incremental willingness to wear, no creator metadata or verified production rights.",
+  "human20": "UNVERIFIED",
+  "photoValidation": "UNVERIFIED; auxiliary field masking only",
+  "creatorIsolation": "UNVERIFIED",
+  "source": "v09_source_audit.json",
+  "split": "v09_split_audit.json",
+  "train": {
+    "seed": 9123,
+    "temperature": 1.5,
+    "teacher": {
+      "width": 64,
+      "selected": 1,
+      "history": [
+        {
+          "epoch": 1,
+          "ce": 1.024930715560913,
+          "hit": 0.5650572776794434
+        },
+        {
+          "epoch": 2,
+          "ce": 1.0650339126586914,
+          "hit": 0.5613747835159302
+        },
+        {
+          "epoch": 3,
+          "ce": 1.1546509265899658,
+          "hit": 0.5482814908027649
+        },
+        {
+          "epoch": 4,
+          "ce": 1.2833551168441772,
+          "hit": 0.5421440601348877
+        },
+        {
+          "epoch": 5,
+          "ce": 1.4148353338241577,
+          "hit": 0.5392798781394958
+        },
+        {
+          "epoch": 6,
+          "ce": 1.5455467700958252,
+          "hit": 0.527414083480835
+        }
+      ]
+    },
+    "int8": {
+      "width": 32,
+      "selected": 6,
+      "history": [
+        {
+          "epoch": 1,
+          "ce": 1.0240395069122314,
+          "hit": 0.5560556650161743
+        },
+        {
+          "epoch": 2,
+          "ce": 1.0085088014602661,
+          "hit": 0.5630114674568176
+        },
+        {
+          "epoch": 3,
+          "ce": 1.007847547531128,
+          "hit": 0.5691489577293396
+        },
+        {
+          "epoch": 4,
+          "ce": 1.005119800567627,
+          "hit": 0.5810147523880005
+        },
+        {
+          "epoch": 5,
+          "ce": 1.0057371854782104,
+          "hit": 0.5748772621154785
+        },
+        {
+          "epoch": 6,
+          "ce": 1.0045875310897827,
+          "hit": 0.5752864480018616
+        }
+      ]
+    },
+    "seconds": 39.9380000000001,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.14.1+cu126",
+    "weightBytes": 117749,
+    "weightSHA": "addd4137fa9e862991ee788ac1509a9582e0e6d299f47077622fc01bd33bb1a5",
+    "referenceSHA": "bb8c1b9ea753ed7f82e61d5e7cf0c2d4c1cf2b8af79a2cf3030a4b1e60c57529"
+  },
+  "valid": {
+    "questions": 2444,
+    "components": 2207,
+    "replicates": 100,
+    "estimates": {
+      "A": {
+        "hit1": [
+          0.302373,
+          0.284248,
+          0.322358
+        ],
+        "auc": [
+          0.528468,
+          0.518405,
+          0.53728
+        ]
+      },
+      "B": {
+        "hit1": [
+          0.301964,
+          0.283841,
+          0.322647
+        ],
+        "auc": [
+          0.528704,
+          0.518674,
+          0.537504
+        ]
+      },
+      "C": {
+        "hit1": [
+          0.573241,
+          0.555176,
+          0.592007
+        ],
+        "auc": [
+          0.737097,
+          0.726328,
+          0.746012
+        ]
+      },
+      "raw": {
+        "hit1": [
+          0.575286,
+          0.557171,
+          0.594401
+        ],
+        "auc": [
+          0.737688,
+          0.726943,
+          0.746578
+        ]
+      },
+      "C-B": {
+        "hit1": [
+          0.271277,
+          0.247825,
+          0.296052
+        ],
+        "auc": [
+          0.208393,
+          0.194573,
+          0.22313
+        ]
+      },
+      "B-A": {
+        "hit1": [
+          -0.000409,
+          -0.003278,
+          0.003111
+        ],
+        "auc": [
+          0.000235,
+          -0.000253,
+          0.000595
+        ]
+      }
+    },
+    "maxAbsDiff": 1.7661767346410784e-06,
+    "logits": 19552
+  },
+  "blindRuns": 1,
+  "estimatesOrder": [
+    "point",
+    "pairedClusterCI95Low",
+    "pairedClusterCI95High"
+  ],
+  "test": {
+    "questions": 2305,
+    "components": 2095,
+    "replicates": 2000,
+    "estimates": {
+      "A": {
+        "hit1": [
+          0.306725,
+          0.286245,
+          0.326751
+        ],
+        "auc": [
+          0.53506,
+          0.525466,
+          0.544239
+        ]
+      },
+      "B": {
+        "hit1": [
+          0.304989,
+          0.284898,
+          0.325133
+        ],
+        "auc": [
+          0.535353,
+          0.525699,
+          0.544468
+        ]
+      },
+      "C": {
+        "hit1": [
+          0.553579,
+          0.53246,
+          0.573558
+        ],
+        "auc": [
+          0.736622,
+          0.725517,
+          0.74741
+        ]
+      },
+      "raw": {
+        "hit1": [
+          0.554881,
+          0.533966,
+          0.574721
+        ],
+        "auc": [
+          0.736882,
+          0.725678,
+          0.747701
+        ]
+      },
+      "C-B": {
+        "hit1": [
+          0.24859,
+          0.222293,
+          0.275771
+        ],
+        "auc": [
+          0.201269,
+          0.187708,
+          0.215559
+        ]
+      },
+      "B-A": {
+        "hit1": [
+          -0.001735,
+          -0.006024,
+          0.002187
+        ],
+        "auc": [
+          0.000292,
+          -0.000158,
+          0.000736
+        ]
+      }
+    },
+    "maxAbsDiff": 1.9513923827929602e-06,
+    "logits": 18440,
+    "fingerprint": {
+      "src\\engine\\chineseAestheticWeights.ts": "addd4137fa9e862991ee788ac1509a9582e0e6d299f47077622fc01bd33bb1a5",
+      "src\\engine\\chineseAesthetic.ts": "11696cd02922a4ca2f85980011822711aec46d8f117a39a159276cedc1f5f1ed",
+      "src\\engine\\chineseAestheticRoots.json": "cc755e2dc5d0b8a490fce8992a36d1124f93015f79907163697a430746d17210",
+      "eval\\v09_arms.ts": "6875f2c8e60d6f9e5e7315af025e3aeaae2346cbb5de9099303fde787b57bb09",
+      "eval\\v09_score.ts": "16b249706fbdcfea0104595747c6ca6af00b7048fc4b6b18cc2b5a5f722d4714",
+      "eval\\v09_model.py": "6075be568f84aebee1ccff0b87c312a8a1ced7524c2f84da05a28b344bc2a19e",
+      "eval\\v09_evaluate.py": "f556b4f524fd75db654b157ef92452b570f834aa62466ea6e0fdb69759513f4f",
+      "eval\\v09_split_audit.json": "83f040011a41ce7ef2dfb8d99312d9f06f5690eadda4f0af304054ed78b59548"
+    }
+  },
+  "wardrobe": {
+    "cities": [
+      {
+        "city": "上海",
+        "totalCells": 10,
+        "scenes": {
+          "fresh": 7,
+          "owned": 10
+        },
+        "photos": 0,
+        "candidate": "焦糖色粗针短款厚毛衣",
+        "newlyCoveredDays": 0,
+        "maxAbsDrift": 0
+      },
+      {
+        "city": "北京",
+        "totalCells": 10,
+        "scenes": {
+          "fresh": 0,
+          "owned": 8
+        },
+        "photos": 0,
+        "candidate": "重磅加绒宽松连帽卫衣",
+        "newlyCoveredDays": 0,
+        "maxAbsDrift": 0
+      },
+      {
+        "city": "广州",
+        "totalCells": 10,
+        "scenes": {
+          "fresh": 5,
+          "owned": 8
+        },
+        "photos": 0,
+        "candidate": "美拉德宽松长款羊绒开衫",
+        "newlyCoveredDays": 0,
+        "maxAbsDrift": 0
+      },
+      {
+        "city": "成都",
+        "totalCells": 10,
+        "scenes": {
+          "fresh": 8,
+          "owned": 9
+        },
+        "photos": 0,
+        "candidate": "焦糖色高领美利奴针织衫",
+        "newlyCoveredDays": 0,
+        "maxAbsDrift": 0
+      },
+      {
+        "city": "哈尔滨",
+        "totalCells": 10,
+        "scenes": {
+          "fresh": 4,
+          "owned": 5
+        },
+        "photos": 0,
+        "candidate": "深灰半拉链美利奴针织衫",
+        "newlyCoveredDays": 19,
+        "maxAbsDrift": 0
+      }
+    ],
+    "metrics": {
+      "full/fresh/A": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "full/fresh/B": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "full/fresh/C": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 83,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 2,
+        "violations": 0
+      },
+      "full/owned/A": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 40,
+        "retained": 111,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "full/owned/B": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 40,
+        "retained": 111,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "full/owned/C": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 198,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 40,
+        "retained": 111,
+        "changedFirstVsB": 16,
+        "violations": 0
+      },
+      "sparse/fresh/A": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "sparse/fresh/B": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "sparse/fresh/C": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 20,
+        "retained": 56,
+        "changedFirstVsB": 3,
+        "violations": 0
+      },
+      "sparse/owned/A": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 40,
+        "retained": 111,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "sparse/owned/B": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 40,
+        "retained": 111,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "sparse/owned/C": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 202,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 27,
+        "retained": 99,
+        "changedFirstVsB": 16,
+        "violations": 0
+      },
+      "title/fresh/A": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "title/fresh/B": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 82,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 24,
+        "retained": 61,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "title/fresh/C": {
+        "scenes": 24,
+        "looks": 61,
+        "fullSlates": 15,
+        "distinctOldSum": 80,
+        "patternPairs": 0,
+        "proportionPairs": 5,
+        "identicalFirst": 21,
+        "retained": 55,
+        "changedFirstVsB": 3,
+        "violations": 0
+      },
+      "title/owned/A": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 39,
+        "retained": 111,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "title/owned/B": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 39,
+        "retained": 111,
+        "changedFirstVsB": 0,
+        "violations": 0
+      },
+      "title/owned/C": {
+        "scenes": 40,
+        "looks": 111,
+        "fullSlates": 34,
+        "distinctOldSum": 199,
+        "patternPairs": 0,
+        "proportionPairs": 6,
+        "identicalFirst": 35,
+        "retained": 104,
+        "changedFirstVsB": 13,
+        "violations": 0
+      }
+    },
+    "node": "v24.14.1",
+    "fourItems": {
+      "warm": {
+        "n": 30000,
+        "p50ms": 0.018000000000029104,
+        "p95ms": 0.03269999999997708
+      },
+      "uncached": {
+        "n": 30000,
+        "p50ms": 0.035499999999956344,
+        "p95ms": 0.053800000000137516
+      }
+    },
+    "initialTiming": {
+      "warm": {
+        "n": 10000,
+        "p50ms": 0.037400000000161526,
+        "p95ms": 0.07650000000012369
+      },
+      "uncached": {
+        "n": 10000,
+        "p50ms": 0.0886000000000422,
+        "p95ms": 0.22710000000006403
+      }
+    }
+  },
+  "english": {
+    "validationOnly": true,
+    "n": 178,
+    "incumbentFullInputHit1": 0.46348314606741575,
+    "localTitleRoleHit1": 0.3038389513108614,
+    "localStructuredHit1": 0.27715355805243447
+  },
+  "top3": "../docs/agent-logs/v09_city_top3.md"
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+eval/raw_downloads/
+eval/.cache/
+.venv-train/
+*.pt
+*.pth
+*.bin
+*.mdb
+__pycache__/

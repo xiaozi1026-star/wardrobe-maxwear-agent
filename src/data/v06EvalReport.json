@@ -1,0 +1,133 @@
+{
+  "version": "v0.6.1",
+  "generatedAt": "2026-12-30T14:55:00Z",
+  "gate1Decision": "PASS",
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU (8GB) · PyTorch 2.14.1+cu126",
+  "datasetSummary": {
+    "source": "ECCV 2018 Polyvore Outfits Disjoint (Stylique/Polyvore 真实元数据 + lzcn/outfit-datasets ResNet-34 视觉特征)",
+    "fullOfficialTestQuestions": 15145,
+    "apparelCoreStrictTestQuestions": 3845,
+    "apparelCoreClusters": 3490,
+    "trainTestItemOverlapOnApparelCore": 0,
+    "excludedTrainOverlapTestQuestions": 20,
+    "metadataCoverageRate": 1.0,
+    "visualFeatureCoverageRate": 1.0,
+    "explicitColorWordCoverageRate": 0.48
+  },
+  "literatureReferences": {
+    "vasilevaEccv2018TypeAware": 0.552,
+    "sarkarCvpr2022wTypeAware": 0.5565,
+    "sarkarCvpr2022wOutfitTransformer": 0.5948
+  },
+  "fullOfficialDisjointModels": [
+    {
+      "label": "四选一随机盲猜",
+      "techName": "Random Baseline",
+      "scope": "理论随机下界",
+      "hit1": 0.25,
+      "ci95": [0.25, 0.25],
+      "mrr": 0.5208
+    },
+    {
+      "label": "仅按品类共现统计",
+      "techName": "Category Co-occurrence Baseline",
+      "scope": "仅用训练集品类统计",
+      "hit1": 0.2501,
+      "ci95": [0.25, 0.2502],
+      "mrr": 0.5209
+    },
+    {
+      "label": "含真实图像的研究模型（RTX 4060 离线对照）",
+      "techName": "Research Type-Aware Model (ResNet-34 + Text/Cat)",
+      "scope": "离线研究对照 · 未装入浏览器",
+      "hit1": 0.6051,
+      "ci95": [0.5931, 0.6178],
+      "mrr": 0.7694
+    }
+  ],
+  "apparelCoreStrictModels": [
+    {
+      "label": "四选一随机盲猜",
+      "techName": "Random Baseline",
+      "runtime": "基准",
+      "hit1": 0.25,
+      "ci95": [0.25, 0.25],
+      "mrr": 0.5208,
+      "physicalViolationRate": 0.0713
+    },
+    {
+      "label": "仅按款式共现统计",
+      "techName": "Category Co-occurrence Baseline",
+      "runtime": "纯统计基线",
+      "hit1": 0.2596,
+      "ci95": [0.2529, 0.2667],
+      "mrr": 0.5282,
+      "physicalViolationRate": 0.0689
+    },
+    {
+      "label": "旧版纯手写规则（v0.5）",
+      "techName": "Legacy MaxWear v0.5 Heuristic",
+      "runtime": "旧版线上",
+      "hit1": 0.244,
+      "ci95": [0.2313, 0.2552],
+      "mrr": 0.5157,
+      "physicalViolationRate": 0.0505
+    },
+    {
+      "label": "手机浏览器纯离线蒸馏模型（v0.6.1 当前线上 · Int8）",
+      "techName": "Browser Deployable Model (End-Side TypeScript Int8)",
+      "runtime": "浏览器纯离线 · 130.7 KB · 0.03 ms",
+      "hit1": 0.4091,
+      "ci95": [0.3942, 0.4242],
+      "mrr": 0.6351,
+      "physicalViolationRate": 0.0645,
+      "isDeployedHero": true
+    },
+    {
+      "label": "含真实图像的研究模型（离线对照）",
+      "techName": "Research Type-Aware Model (ResNet-34 + Text/Cat)",
+      "runtime": "研究对照 · 含 ResNet-34 图像向量",
+      "hit1": 0.5704,
+      "ci95": [0.5555, 0.5859],
+      "mrr": 0.7475,
+      "physicalViolationRate": 0.0692
+    },
+    {
+      "label": "含真实图像研究模型 + 物理护栏（离线对照）",
+      "techName": "Research Learned + Physics Guardrail",
+      "runtime": "研究对照 · 验证集调权 w=0.25",
+      "hit1": 0.5714,
+      "ci95": [0.5564, 0.5874],
+      "mrr": 0.7477,
+      "physicalViolationRate": 0.0676
+    }
+  ],
+  "pairedBootstrap95CI": {
+    "nBoot": 1000,
+    "nClusters": 3490,
+    "browserVsRandom": { "diff": 0.1591, "ci95": [0.1442, 0.1742], "strictlyPositive": true },
+    "browserVsLegacy": { "diff": 0.1651, "ci95": [0.1455, 0.1856], "strictlyPositive": true },
+    "browserVsCooccurrence": { "diff": 0.1495, "ci95": [0.133, 0.1663], "strictlyPositive": true }
+  },
+  "endSideRuntime": {
+    "vocabSize": 1280,
+    "quantization": "symmetric-int8-per-channel",
+    "paramCount": 77953,
+    "rawInt8Bytes": 76160,
+    "rawFloat32Bytes": 12292,
+    "rawTotalBytes": 88452,
+    "weightsTsBytes": 130726,
+    "singleOutfitP50Ms": 0.0277,
+    "singleOutfitP95Ms": 0.0508,
+    "pythonTsMaxAbsDiff": 3.067e-6,
+    "hardRedlineViolations": 0,
+    "v060PriorHit1": 0.3252
+  },
+  "legacy600Diagnosis": {
+    "polyvoreSimulatedAttrRatio": 1.0,
+    "pogWarmSimulatedAttrRatio": 0.4747,
+    "pogColdSimulatedAttrRatio": 0.506,
+    "groundTruthSelfFlaggedViolationRate": 0.25,
+    "note": "原 600 题历史切片保留为回归基准：其中 Polyvore 200 题全部 12 维属性为 PRNG 模拟，POG 400 题约 47%–51% 属性为模拟补全，且物理冲突率与排序器共用同一套手工规则。"
+  }
+}

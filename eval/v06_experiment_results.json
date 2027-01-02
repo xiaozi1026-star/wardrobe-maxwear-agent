@@ -1,0 +1,526 @@
+{
+  "generatedAt": "2026-12-30T14:53:12.624Z",
+  "gate1Decision": "PASS",
+  "pythonTsParityMaxAbsDiff": 0.0000030674,
+  "hardware": {
+    "device": "cuda",
+    "gpuName": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torchVersion": "2.14.1+cu126"
+  },
+  "datasetAudit": {
+    "fullOfficialTrain": 16995,
+    "fullOfficialValid": 3000,
+    "fullOfficialTest": 15145,
+    "apparelCoreTrain": 4112,
+    "apparelCoreValidStrictZeroOverlap": 178,
+    "apparelCoreValidExcludedTrainOverlap": 572,
+    "apparelCoreTestStrictZeroOverlap": 3845,
+    "apparelCoreTestExcludedTrainOverlap": 20,
+    "visualFeatureCoverage": 1,
+    "metadataCoverage": 1,
+    "explicitColorMetadataCoverageOnApparel": 0.4804,
+    "trainTestItemOverlapOnApparelCore": 0
+  },
+  "hyperparamsTunedStrictlyOnValid": {
+    "researchBestValidFullHit1": 0.637,
+    "researchBestValidApparelHit1": 0.6124,
+    "researchPlusPhysicsWeight": 0.25,
+    "browserBestKdLambda": 0.65,
+    "browserBestValidApparelHit1": 0.3483
+  },
+  "fullOfficialDisjointTest": {
+    "nQuestions": 15145,
+    "nClusters": 11224,
+    "maxClusterSize": 2058,
+    "literatureReferences": {
+      "Vasileva_ECCV2018_Table5_TypeAware_Disjoint": 0.552,
+      "Sarkar_CVPR2022W_Table2_TypeAware_Disjoint": 0.5565,
+      "Sarkar_CVPR2022W_Table2_OutfitTransformer_Disjoint": 0.5948
+    },
+    "models": {
+      "Random Baseline": {
+        "hit1": 0.25,
+        "hit1Seeded": 0.2506,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ],
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "exactTieRate": 1,
+        "physicalViolationRate": null,
+        "vsRandom": {
+          "pointA": 0.25,
+          "ci95A": [
+            0.25,
+            0.25
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0,
+          "ci95Diff": [
+            0,
+            0
+          ],
+          "strictlyPositive": false,
+          "nClusters": 11224,
+          "maxClusterSize": 2058,
+          "nBoot": 1000
+        }
+      },
+      "Category Co-occurrence Baseline": {
+        "hit1": 0.2501,
+        "hit1Seeded": 0.2473,
+        "ci95Hit1": [
+          0.25,
+          0.2502
+        ],
+        "mrr": 0.5209,
+        "ndcg5": 0.6404,
+        "exactTieRate": 0.9997,
+        "physicalViolationRate": null,
+        "vsRandom": {
+          "pointA": 0.2501,
+          "ci95A": [
+            0.25,
+            0.2502
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.0001,
+          "ci95Diff": [
+            0,
+            0.0002
+          ],
+          "strictlyPositive": false,
+          "nClusters": 11224,
+          "maxClusterSize": 2058,
+          "nBoot": 1000
+        }
+      },
+      "Research Type-Aware Model (ResNet-34 + Text/Cat)": {
+        "hit1": 0.6051,
+        "hit1Seeded": 0.6051,
+        "ci95Hit1": [
+          0.5931,
+          0.6178
+        ],
+        "mrr": 0.7694,
+        "ndcg5": 0.828,
+        "exactTieRate": 0.0006,
+        "physicalViolationRate": null,
+        "vsRandom": {
+          "pointA": 0.6051,
+          "ci95A": [
+            0.5931,
+            0.6178
+          ],
+          "pointB": 0.25,
+          "pointDiff": 0.3551,
+          "ci95Diff": [
+            0.3431,
+            0.3678
+          ],
+          "strictlyPositive": true,
+          "nClusters": 11224,
+          "maxClusterSize": 2058,
+          "nBoot": 1000
+        }
+      }
+    }
+  },
+  "apparelCoreStrictDisjointTest": {
+    "nQuestions": 3845,
+    "nClusters": 3490,
+    "maxClusterSize": 50,
+    "sixModelTiers": [
+      {
+        "model": "Random Baseline",
+        "hit1": 0.25,
+        "ci95Hit1": [
+          0.25,
+          0.25
+        ],
+        "hit1Seeded": 0.2541,
+        "mrr": 0.5208,
+        "ndcg5": 0.6404,
+        "exactTieRate": 1,
+        "nearTie1e3Rate": 1,
+        "physicalViolationRate": 0.0706
+      },
+      {
+        "model": "Category Co-occurrence Baseline",
+        "hit1": 0.2596,
+        "ci95Hit1": [
+          0.2529,
+          0.2667
+        ],
+        "hit1Seeded": 0.2622,
+        "mrr": 0.5282,
+        "ndcg5": 0.646,
+        "exactTieRate": 0.8114,
+        "nearTie1e3Rate": 0.812,
+        "physicalViolationRate": 0.0691
+      },
+      {
+        "model": "Legacy MaxWear v0.5 Heuristic",
+        "hit1": 0.244,
+        "ci95Hit1": [
+          0.2313,
+          0.2552
+        ],
+        "hit1Seeded": 0.2437,
+        "mrr": 0.5157,
+        "ndcg5": 0.6364,
+        "exactTieRate": 0.2218,
+        "nearTie1e3Rate": 0.2515,
+        "physicalViolationRate": 0.0502
+      },
+      {
+        "model": "Research Type-Aware Model (ResNet-34 + Text/Cat)",
+        "hit1": 0.5704,
+        "ci95Hit1": [
+          0.5555,
+          0.5859
+        ],
+        "hit1Seeded": 0.5701,
+        "mrr": 0.7475,
+        "ndcg5": 0.8116,
+        "exactTieRate": 0.0008,
+        "nearTie1e3Rate": 0.0016,
+        "physicalViolationRate": 0.0692
+      },
+      {
+        "model": "Research Learned + Physics Guardrail",
+        "hit1": 0.5714,
+        "ci95Hit1": [
+          0.5564,
+          0.5874
+        ],
+        "hit1Seeded": 0.5714,
+        "mrr": 0.7477,
+        "ndcg5": 0.8117,
+        "exactTieRate": 0.0008,
+        "nearTie1e3Rate": 0.0016,
+        "physicalViolationRate": 0.0676
+      },
+      {
+        "model": "Browser Deployable Model (End-Side TypeScript)",
+        "hit1": 0.4091,
+        "ci95Hit1": [
+          0.3942,
+          0.4242
+        ],
+        "hit1Seeded": 0.4091,
+        "mrr": 0.6351,
+        "ndcg5": 0.7268,
+        "exactTieRate": 0.0042,
+        "nearTie1e3Rate": 0.0047,
+        "physicalViolationRate": 0.0645
+      }
+    ],
+    "clusterGroupedPairedBootstrap95CI": {
+      "browserTS_vs_random": {
+        "pointA": 0.4091,
+        "ci95A": [
+          0.3942,
+          0.4242
+        ],
+        "pointB": 0.25,
+        "pointDiff": 0.1591,
+        "ci95Diff": [
+          0.1442,
+          0.1742
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "nBoot": 1000
+      },
+      "browserTS_vs_legacyV05": {
+        "pointA": 0.4091,
+        "ci95A": [
+          0.3942,
+          0.4242
+        ],
+        "pointB": 0.244,
+        "pointDiff": 0.1651,
+        "ci95Diff": [
+          0.1455,
+          0.1856
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "nBoot": 1000
+      },
+      "browserTS_vs_cooccurrence": {
+        "pointA": 0.4091,
+        "ci95A": [
+          0.3942,
+          0.4242
+        ],
+        "pointB": 0.2596,
+        "pointDiff": 0.1495,
+        "ci95Diff": [
+          0.133,
+          0.1663
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "nBoot": 1000
+      },
+      "research_vs_legacyV05": {
+        "pointA": 0.5704,
+        "ci95A": [
+          0.5555,
+          0.5859
+        ],
+        "pointB": 0.244,
+        "pointDiff": 0.3263,
+        "ci95Diff": [
+          0.3066,
+          0.3471
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "nBoot": 1000
+      },
+      "researchPlusPhys_vs_legacyV05": {
+        "pointA": 0.5714,
+        "ci95A": [
+          0.5564,
+          0.5874
+        ],
+        "pointB": 0.244,
+        "pointDiff": 0.3274,
+        "ci95Diff": [
+          0.3073,
+          0.3481
+        ],
+        "strictlyPositive": true,
+        "nClusters": 3490,
+        "nBoot": 1000
+      },
+      "legacyV05_vs_random": {
+        "pointA": 0.244,
+        "ci95A": [
+          0.2313,
+          0.2552
+        ],
+        "pointB": 0.25,
+        "pointDiff": -0.006,
+        "ci95Diff": [
+          -0.0187,
+          0.0052
+        ],
+        "strictlyPositive": false,
+        "nClusters": 3490,
+        "nBoot": 1000
+      }
+    }
+  },
+  "endSidePerformanceAndSize": {
+    "singleOutfitP50Ms": 0.0277,
+    "singleOutfitP95Ms": 0.0508,
+    "fitb4WayP50Ms": 0.3034,
+    "fitb4WayP95Ms": 0.6013,
+    "weightsTsBytes": 130726,
+    "weightsRawInt8Bytes": 76160,
+    "weightsRawFloat32Bytes": 12292,
+    "weightsRawTotalBytes": 88452,
+    "vocabSize": 1280,
+    "quantization": "symmetric-int8-per-channel",
+    "learnedCompatTsBytes": 11295,
+    "learnedFeaturesTsBytes": 24494
+  },
+  "untrainedChina5CityAudit": {
+    "hardRedlineZeroViolations": {
+      "pantsOnlySkirtViolations": 0,
+      "skirtsOnlyPantsViolations": 0,
+      "blacklistViolations": 0,
+      "confirmedGbtEaseBlockViolations": 0,
+      "duplicateNoBuyDriftCount": 0
+    },
+    "scenarios": [
+      {
+        "id": "shanghai-commute-pear",
+        "city": "上海",
+        "label": "上海 · 通勤梨形（静安林悦）",
+        "candidate": "焦糖色粗针短款厚毛衣",
+        "verdict": "NO_BUY",
+        "newlyCoveredDays": 0,
+        "suitableDaysPerYear": 273,
+        "feasibleOutfitCount": 48,
+        "topLegacyOutfit": {
+          "ids": [
+            "sh-cart",
+            "sh10"
+          ],
+          "names": [
+            "焦糖色粗针短款厚毛衣",
+            "象牙白铅笔裤"
+          ],
+          "legacyQ": 0.7558,
+          "learnedScore": 0.0068
+        },
+        "topLearnedOutfit": {
+          "ids": [
+            "sh03",
+            "sh-cart",
+            "sh07",
+            "sh10"
+          ],
+          "names": [
+            "本白加厚罗纹高领衫",
+            "焦糖色粗针短款厚毛衣",
+            "炭灰落肩双面呢大衣",
+            "象牙白铅笔裤"
+          ],
+          "legacyQ": 0.3556,
+          "learnedScore": 0.0677
+        }
+      },
+      {
+        "id": "beijing-heating-tech",
+        "city": "北京",
+        "label": "北京 · 24°C 暖气房（海淀周扬）",
+        "candidate": "重磅加绒宽松连帽卫衣",
+        "verdict": "NO_BUY",
+        "newlyCoveredDays": 0,
+        "suitableDaysPerYear": 0,
+        "feasibleOutfitCount": 48,
+        "topLegacyOutfit": {
+          "ids": [
+            "bj-cart",
+            "bj11"
+          ],
+          "names": [
+            "重磅加绒宽松连帽卫衣",
+            "藏青轻薄慢跑裤"
+          ],
+          "legacyQ": 0.1252,
+          "learnedScore": 0.0391
+        },
+        "topLearnedOutfit": {
+          "ids": [
+            "bj03",
+            "bj-cart",
+            "bj11"
+          ],
+          "names": [
+            "深灰速干打底",
+            "重磅加绒宽松连帽卫衣",
+            "藏青轻薄慢跑裤"
+          ],
+          "legacyQ": 0.1006,
+          "learnedScore": 0.099
+        }
+      },
+      {
+        "id": "guangzhou-petite-creative",
+        "city": "广州",
+        "label": "广州 · 158cm 小个子（广州阿禾）",
+        "candidate": "美拉德宽松长款羊绒开衫",
+        "verdict": "NO_BUY",
+        "newlyCoveredDays": 0,
+        "suitableDaysPerYear": 123,
+        "feasibleOutfitCount": 36,
+        "topLegacyOutfit": {
+          "ids": [
+            "gz-cart",
+            "gz09"
+          ],
+          "names": [
+            "美拉德宽松长款羊绒开衫",
+            "米白西装短裤"
+          ],
+          "legacyQ": 0.7657,
+          "learnedScore": 0.025
+        },
+        "topLearnedOutfit": {
+          "ids": [
+            "gz-cart",
+            "gz09"
+          ],
+          "names": [
+            "美拉德宽松长款羊绒开衫",
+            "米白西装短裤"
+          ],
+          "legacyQ": 0.7657,
+          "learnedScore": 0.025
+        }
+      },
+      {
+        "id": "chengdu-humid-winter",
+        "city": "成都",
+        "label": "成都 · 湿冷冬日（含禁裙装/颜色黑名单约束检验）",
+        "candidate": "焦糖色高领美利奴针织衫",
+        "verdict": "CONSIDER",
+        "newlyCoveredDays": 0,
+        "suitableDaysPerYear": 311,
+        "feasibleOutfitCount": 12,
+        "topLegacyOutfit": {
+          "ids": [
+            "cd-cand",
+            "cd05",
+            "cd06"
+          ],
+          "names": [
+            "焦糖色高领美利奴针织衫",
+            "橄榄绿防风冲锋衣",
+            "黑色加绒直筒裤"
+          ],
+          "legacyQ": 0.7644,
+          "learnedScore": 0.0539
+        },
+        "topLearnedOutfit": {
+          "ids": [
+            "cd-cand",
+            "cd05",
+            "cd06"
+          ],
+          "names": [
+            "焦糖色高领美利奴针织衫",
+            "橄榄绿防风冲锋衣",
+            "黑色加绒直筒裤"
+          ],
+          "legacyQ": 0.7644,
+          "learnedScore": 0.0539
+        }
+      },
+      {
+        "id": "harbin-extreme-cold",
+        "city": "哈尔滨",
+        "label": "哈尔滨 · -18°C 极寒 + 暖气房（含修身外壳塞重磅卫衣实测硬阻断检验）",
+        "candidate": "深灰半拉链美利奴针织衫",
+        "verdict": "BUY",
+        "newlyCoveredDays": 19,
+        "suitableDaysPerYear": 198,
+        "feasibleOutfitCount": 12,
+        "topLegacyOutfit": {
+          "ids": [
+            "hb01",
+            "hb-cand",
+            "hb06"
+          ],
+          "names": [
+            "白色精梳保暖打底衫",
+            "深灰半拉链美利奴针织衫",
+            "黑色加绒阔腿裤"
+          ],
+          "legacyQ": 0.6476,
+          "learnedScore": 0.0048
+        },
+        "topLearnedOutfit": {
+          "ids": [
+            "hb-cand",
+            "hb07"
+          ],
+          "names": [
+            "深灰半拉链美利奴针织衫",
+            "原色加厚直筒牛仔裤"
+          ],
+          "legacyQ": 0.5415,
+          "learnedScore": 0.1124
+        }
+      }
+    ]
+  }
+}

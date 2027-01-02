@@ -1,0 +1,44 @@
+{
+  "name": "wardrobe-maxwear-agent",
+  "private": true,
+  "version": "1.0.1",
+  "type": "module",
+  "description": "MaxWear (衣橱枢纽) — 中国本土 AI 购前边际复用率求解器 & 拔草参谋",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server/index.ts",
+    "test:kernel": "node --test tests/kernel.test.mjs",
+    "test:unit": "vitest run",
+    "test": "node --test tests/kernel.test.mjs && vitest run",
+    "eval": "tsx eval/run_eval.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "browser-image-compression": "^2.0.2",
+    "culori": "^4.0.1",
+    "d3-force": "^3.0.0",
+    "dexie": "^4.0.11",
+    "dexie-react-hooks": "^1.1.7",
+    "hono": "^4.7.0",
+    "lru-cache": "^11.0.2",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "paper": "Chen et al., KDD 2019. https://github.com/wenyuer/POG",
+  "source": "https://drive.google.com/drive/folders/1xFdx5xuNXHGsUVG2VIohFTXf9S7G5veq",
+  "rights": "Public paper release. No explicit data license verified. Internal research only.",
+  "files": {
+    "outfits": {
+      "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1HFKUqBe5oMizU0lxy6sQE5Er1w9x-cC4",
+      "sha256": "9818caf2a1323d2cf7c32a4be7924121bb83b0c7dbcf5d7854b62df94da13a47"
+    },
+    "items": {
+      "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=17MAGl20_mf9V8j0-J6c7T3ayfZd-dIx8",
+      "sha256": "e3ead4e42a04eb4bf74786474983e9b9e255cc13a400130756d08ce2e0883aa3"
+    }
+  },
+  "frozen": {
+    "pog-warm-hub": {
+      "mode": "POG apparel projection, title inference + simulated missing attributes",
+      "fields": [
+        "id",
+        "family",
+        "category",
+        "attributes"
+      ],
+      "n": 20901,
+      "chinese": 0
+    },
+    "pog-item-cold": {
+      "mode": "POG apparel projection, title inference + simulated missing attributes",
+      "fields": [
+        "id",
+        "family",
+        "category",
+        "attributes"
+      ],
+      "n": 16019,
+      "chinese": 0
+    }
+  },
+  "creator": null,
+  "sceneLabels": null,
+  "outfits": 200000,
+  "scannedItemRows": 5121303,
+  "requested": 250074,
+  "matched": 250074,
+  "titles": {
+    "nonempty": 250074,
+    "han": 250012
+  },
+  "hanRate": 0.9997520733862777,
+  "apparel": 118066,
+  "roles": {
+    "bottom": 45174,
+    "inner": 22474,
+    "outer": 30385,
+    "mid": 20033
+  },
+  "sceneWords": {
+    "通勤": 789,
+    "休闲": 26586,
+    "运动": 4671,
+    "约会": 7,
+    "上班": 30,
+    "户外": 106,
+    "学院": 2022
+  }
+}
